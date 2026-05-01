@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datapika - Reliable Data Retrieval API</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 5% 6rem;
+            text-align: center;
+            background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 1rem;
+        }
+        
+        .hero .disclaimer {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Container & Sections */
+        section {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .feature-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .price-sub {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        /* API Docs */
+        .api-section {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            border: 1px solid var(--border);
+        }
+
+        pre {
+            background: var(--dark);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Legal & Contact (Crucial for Lemon Squeezy) */
+        .legal-contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .policy-box {
+            background: #fff8f1;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1rem;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .legal-contact-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            Datapika
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#docs">API Docs</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact & Policies</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Your reliable API for <br>seamless data retrieval.</h1>
+        <p>At Datapika, we prioritize speed and simplicity. Get clean JSON data effortlessly at just $2 per 500 requests.</p>
+        <p class="disclaimer">Built securely for public data retrieval and developer testing purposes.</p>
+        <a href="#pricing" class="btn btn-primary">Start Building Today</a>
+    </header>
+
+    <!-- Features -->
+    <section id="features">
+        <h2 class="section-title">Everything you need</h2>
+        <p class="section-subtitle">A complete data retrieval platform with developer-first API access.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>500 Requests for $2</h3>
+                <p>No hidden overage fees. You get exactly what you pay for, to use at your own pace without expiring.</p>
+            </div>
+            <div class="feature-card">
+                <h3>0.4¢ Per Fetch</h3>
+                <p>You only pay for what works. Failed requests are never deducted from your credit balance.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Free Signup Credits</h3>
+                <p>Test the API instantly. Get 5 free requests the moment you create your developer account.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Instant API Access</h3>
+                <p>Submit data requests via our robust REST API securely. Get structured results formatted cleanly as JSON.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Live Dashboard</h3>
+                <p>Monitor requests in real-time. View active job statuses, track remaining credits, and inspect responses.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Pay As You Go</h3>
+                <p>Zero recurring monthly commitments. Buy credits when you need them, and scale up effortlessly.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <h2 class="section-title">Simple, transparent pricing</h2>
+        <p class="section-subtitle">Start small and scale up with automated volume discounts.</p>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem;">Perfect for light testing</p>
+                <div class="price">$2.00</div>
+                <div class="price-sub">500 requests included (0.40¢/req)</div>
+                <ul class="pricing-features">
+                    <li>✓ Credits never expire</li>
+                    <li>✓ Full REST API access</li>
+                    <li>✓ Real-time dashboard</li>
+                    <li>✓ Secure API keys</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Growth</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem;">Best for regular needs</p>
+                <div class="price">$9.00</div>
+                <div class="price-sub">2,500 requests included (0.36¢/req)</div>
+                <ul class="pricing-features">
+                    <li>✓ Credits never expire</li>
+                    <li>✓ Full REST API access</li>
+                    <li>✓ Real-time dashboard</li>
+                    <li>✓ Secure API keys</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Pro</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem;">For serious operations</p>
+                <div class="price">$30.00</div>
+                <div class="price-sub">10,000 requests included (0.30¢/req)</div>
+                <ul class="pricing-features">
+                    <li>✓ Credits never expire</li>
+                    <li>✓ Full REST API access</li>
+                    <li>✓ Real-time dashboard</li>
+                    <li>✓ Secure API keys</li>
+                </ul>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <p style="color: var(--text-light); font-size: 0.9rem;">Maximum scale</p>
+                <div class="price">$125.00</div>
+                <div class="price-sub">50,000 requests included (0.25¢/req)</div>
+                <ul class="pricing-features">
+                    <li>✓ Credits never expire</li>
+                    <li>✓ Full REST API access</li>
+                    <li>✓ Real-time dashboard</li>
+                    <li>✓ Secure API keys</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Docs -->
+    <section id="docs">
+        <div class="api-section">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Developer Documentation</h2>
+            
+            <h3>Authentication</h3>
+            <p>All API requests require an API key. Include it in the header.</p>
+<pre># Example header
+X-API-Key: dk_y0ur_k3y_h3r3</pre>
+
+            <h3 style="margin-top: 2rem;">Submit a URL</h3>
+            <p>POST a URL to be fetched. Returns the job ID for status polling.</p>
+<pre># Request
+POST /api/fetch HTTP/1.1
+Host: api.datapika.com  # Note: Replace with your live Vercel or custom domain
+X-API-Key: dk_...
+Content-Type: application/json
+
+{ "url": "https://example.com" }
+
+# Response
+{
+  "job_id": 42,
+  "status": "pending",
+  "credits_remaining": 495
+}</pre>
+            
+            <p style="margin-top: 1rem; color: var(--text-light);"><strong>Rate Limits:</strong> API requests are limited to 60 requests per minute per API key to ensure stability. Maximum 10 concurrent job submissions.</p>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="text-align: center; padding-top: 2rem;">
+        <h2 class="section-title">Built for developers, designed for scale.</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+            Datapika is a simple, pay-as-you-go API built for developers, researchers, and businesses who need reliable access to web content without the overhead of subscriptions. We believe in transparent pricing and security first—your infrastructure is protected with strict CSRF protection, intelligent rate limiting, and fully encrypted routing.
+        </p>
+    </section>
+
+    <!-- Legal & Contact -->
+    <section id="contact">
+        <div class="legal-contact-grid">
+            
+            <!-- Contact -->
+            <div class="contact-box">
+                <h2 style="margin-bottom: 1rem; color: var(--dark);">Get in Touch</h2>
+                <p style="margin-bottom: 1.5rem;">Have questions, custom volume requirements, or need integration help? We are here for you. We typically respond within 24 hours during business days.</p>
+                <p><strong>Email Support:</strong> <br>
+                <a href="mailto:houzaifaafzal3@gmail.com" class="contact-link">houzaifaafzal3@gmail.com</a></p>
+            </div>
+
+            <!-- Refund Policy -->
+            <div>
+                <h2 style="margin-bottom: 1rem; color: var(--dark);">Purchase & Refund Policy</h2>
+                <p>We want you to have a wonderful and transparent experience using Datapika.</p>
+                
+                <div class="policy-box">
+                    <p><strong>Gentle Notice on Refunds:</strong> Due to immediate digital access, all purchases are generally non-refundable.</p>
+                </div>
+                
+                <p style="margin-top: 1.5rem;">To ensure you are completely comfortable and satisfied before making any financial commitment, we warmly invite you to use the <strong>5 free credits</strong> provided upon sign-up. This allows you to test out our platform entirely risk-free. Furthermore, the credits you purchase will never expire, so you can use them at your own pace!</p>
+                <p style="margin-top: 1rem;"><em>Service Cancellation:</em> You may cancel your account anytime. Upon cancellation, remaining unused credits are forfeited.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Datapika Inc. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #cbd5e1;">Professional data retrieval API. Simple pricing, instant results.</p>
+    </footer>
+
+    <!-- Smooth Scroll JS -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
